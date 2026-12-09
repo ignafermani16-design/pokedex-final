@@ -10,11 +10,11 @@
 export const environment = {
   pokeApiUrl: 'https://pokeapi.co/api/v2',
   firebase: {
-    apiKey: 'REEMPLAZAR',
-    authDomain: 'REEMPLAZAR.firebaseapp.com',
-    projectId: 'REEMPLAZAR',
-    storageBucket: 'REEMPLAZAR.firebasestorage.app',
-    messagingSenderId: 'REEMPLAZAR',
-    appId: 'REEMPLAZAR',
+    apiKey: 'AIzaSyCLsH23z73wp7MgOB9Un04TIjW5mg18Cs0',
+    authDomain: 'pokedex-final-fermani.firebaseapp.com',
+    projectId: 'pokedex-final-fermani',
+    storageBucket: 'pokedex-final-fermani.firebasestorage.app',
+    messagingSenderId: '69784443445',
+    appId: '1:69784443445:web:1b49b0f9ea211e78a8af7c',
   },
 };
