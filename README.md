@@ -1,59 +1,60 @@
-# PokedexFinal
+# Pokédex Final — Programación V
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Examen final de **Programación V** (Analista Programador Universitario — Universidad Champagnat, 2026).
 
-## Development server
+Aplicación web SPA hecha con **Angular 21** que consume la [PokeAPI](https://pokeapi.co/), permite buscar y filtrar Pokémon, y guardar una colección personal de favoritos en la nube con **Firebase**.
 
-To start a local development server, run:
+- **Sitio publicado:** https://pokedex-final-fermani.web.app
+- **Autor:** Ignacio Fermani
+
+## Funcionalidades
+
+| Módulo | Descripción |
+|---|---|
+| **Autenticación** | Registro e inicio de sesión con email y contraseña (Firebase Authentication). Las rutas privadas están protegidas con *guards* de Angular. |
+| **Buscador** | Listado de los 1025 Pokémon desde la PokeAPI, con filtros por nombre o número, tipo, generación y orden. Manejo de errores de red con opción de reintentar. |
+| **Detalle** | Imagen oficial, tipos, descripción, datos físicos, habilidades y estadísticas base. |
+| **Favoritos (CRUD)** | Alta, consulta, modificación y baja de favoritos en Cloud Firestore, sincronizados en tiempo real. Cada favorito tiene apodo, calificación de 1 a 5 estrellas y comentario. |
+| **Exportación a PDF** *(funcionalidad extra)* | Reporte de favoritos con resumen, gráfico por tipo y tabla con imágenes, y ficha individual de cada Pokémon (jsPDF + jspdf-autotable). |
+
+## Tecnologías
+
+- Angular 21 (componentes standalone, signals, control flow `@if` / `@for`)
+- TypeScript, RxJS
+- TailwindCSS 4 + Spartan UI
+- Firebase: Authentication, Cloud Firestore y Hosting (AngularFire 21)
+- jsPDF + jspdf-autotable
+- Node.js 24 LTS
+
+## Cómo ejecutarlo en local
+
+Requisitos: Node.js 24 LTS y Angular CLI 21.
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir http://localhost:4200
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Compilar y publicar
 
 ```bash
 ng build
+firebase deploy
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+`firebase deploy` publica el sitio en Firebase Hosting y las reglas de seguridad de Firestore (`firestore.rules`).
 
-## Running unit tests
+## Estructura del proyecto
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/app/
+├── core/        → servicios, guards y modelos (lógica sin interfaz)
+├── features/    → pantallas: auth, pokedex, favoritos
+└── shared/      → componentes reutilizables
+docs/
+└── BITACORA.md  → proceso de desarrollo, decisiones y problemas resueltos
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El detalle de la arquitectura y del proceso está en [docs/BITACORA.md](docs/BITACORA.md).
