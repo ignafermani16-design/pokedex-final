@@ -45,3 +45,6 @@ Thumbs.db
 
 # Cache de Firebase Hosting
 .firebase/
+
+# Cache de Nx (herramienta de Spartan UI)
+.nx/
