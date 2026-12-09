@@ -159,7 +159,7 @@ usuarios (colección)
 
 ## Paso 7 — Funcionalidad extra: exportación a PDF (Actividad 4)
 
-Autor: (tu nombre). Librerías: `jspdf` + `jspdf-autotable`.
+Autor: Ignacio Fermani. Librerías: `jspdf` + `jspdf-autotable`.
 
 1. **Reporte de favoritos** (botón en *Mis favoritos*):
    - Encabezado con título, usuario y fecha.
@@ -192,3 +192,24 @@ ng build
 **Solución:** borrar `node_modules`, `package-lock.json` y la caché `.angular`, y correr `npm install` de cero.
 
 Resultado: build de producción sin errores ni avisos.
+
+## Paso 9 — Firebase, despliegue y pruebas finales
+
+- Proyecto de Firebase **pokedex-final-fermani** (plan gratuito Spark): Authentication con email/contraseña y Cloud Firestore en `southamerica-east1` (modo producción).
+- Reglas de seguridad publicadas con `firebase deploy --only firestore:rules`.
+- Sitio publicado con `ng build` + `firebase deploy --only hosting` → https://pokedex-final-fermani.web.app
+- Repositorio: https://github.com/ignafermani16-design/pokedex-final
+
+Pruebas realizadas sobre el Firebase real:
+- Registro e inicio de sesión ✔
+- Alta de favoritos desde el detalle y por alta rápida; un duplicado muestra aviso ✔
+- Lista en tiempo real con resumen ✔
+- Edición de apodo, estrellas y comentario (guarda fecha de edición) ✔
+- Eliminación con confirmación ✔
+- Reporte PDF de favoritos y ficha PDF individual ✔
+- En producción, `/favoritos` sin sesión redirige al login ✔
+- Sin conexión a la PokeAPI se muestra el mensaje de error con "Reintentar" ✔
+
+## Paso 10 — Informe (Actividad 5)
+
+`docs/Informe-Pokedex-Final-Fermani.pdf`: carátula, índice, introducción, detalle de funcionalidades con capturas (`docs/capturas/`), decisiones de arquitectura, guía de uso y conclusión.
